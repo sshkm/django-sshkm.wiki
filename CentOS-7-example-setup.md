@@ -115,9 +115,9 @@ CELERYD_PID_FILE="/var/run/celery/%n.pid"
 CELERYD_LOG_FILE="/var/log/celery/%n%I.log"
 CELERYD_LOG_LEVEL="INFO"
 EOL
-
-systemctl daemon-reload
 ```
+
+`systemctl daemon-reload`
 
 ## Enable and start services
 ```bash
