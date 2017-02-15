@@ -1,9 +1,9 @@
-# Install components and requirements
+## Install components and requirements
 `yum install -y epel-release`  
 `yum install -y mariadb-server rabbitmq-server httpd`  
 `yum install -y gcc python34 python34-devel python34-pip mariadb-devel postgresql-devel openldap-devel httpd-devel`
 
-# Create user, group, directories, ... for Celery
+## Create user, group, directories, ... for Celery
 ```bash
 groupadd celery
 useradd -g celery -M -s /sbin/nologin celery
@@ -12,7 +12,7 @@ mkdir /var/log/celery
 chown celery.celery /var/log/celery /var/run/celery
 ```
 
-# Install python packages and wsgi
+## Install python packages and wsgi
 ```bash
 pip3.4 install https://github.com/sshkm/django-menu/archive/master.zip
 pip3.4 install https://github.com/sshkm/django-sshkm/archive/master.zip
@@ -20,7 +20,7 @@ pip3.4 install mod_wsgi
 mod_wsgi-express install-module
 ```
 
-# Configure httpd
+## Configure httpd
 Add the following lines to the end of /etc/httpd/conf/httpd.conf:  
 ```
 LoadModule wsgi_module /usr/lib64/httpd/modules/mod_wsgi-py34.cpython-34m.so
@@ -42,7 +42,7 @@ WSGIProcessGroup sshkm
 </Directory>
 ```
 
-# Configure SSHKM
+## Configure SSHKM
 /etc/sshkm/sshkm.conf
 ```
 ALLOWED_HOSTS = ['*']
@@ -57,7 +57,7 @@ DATABASES = {
 }
 ```
 
-# Configure Celery systemd-unit
+## Configure Celery systemd-unit
 ```bash
 cat >/etc/systemd/system/celery.service << EOL
 [Unit]
@@ -119,7 +119,7 @@ EOL
 systemctl daemon-reload
 ```
 
-# Enable and start services
+## Enable and start services
 ```bash
 systemctl enable rabbitmq-server.service
 systemctl start rabbitmq-server.service
@@ -134,9 +134,15 @@ systemctl enable httpd.service
 systemctl start httpd.service
 ```
 
-# Create Database
+## Create Database
 ```bash
 create database sshkm;
 create user 'sshkm'@'localhost' identified by 'sshkm';
 grant all on sshkm.* to 'sshkm'@'localhost';
 ```
+
+## Start working
+Connect to http://youhost and login as user admin (default password: admin).  
+In the settings menu you can change the password and upload the master private and public key which is used later to connect to your servers to deploy all other public keys.  
+Now you can define hosts, groups, keys, os-users and the permissions which are combining everything.  
+In the hosts-menu you can deploy your configurations to the host/s.
