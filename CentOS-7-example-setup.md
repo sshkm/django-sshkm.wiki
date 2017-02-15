@@ -136,9 +136,11 @@ systemctl start httpd.service
 
 ## Create Database
 ```bash
+mysql
 create database sshkm;
 create user 'sshkm'@'localhost' identified by 'sshkm';
 grant all on sshkm.* to 'sshkm'@'localhost';
+exit
 ```
 
 ## Start working
