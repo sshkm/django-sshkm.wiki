@@ -14,7 +14,6 @@ chown celery.celery /var/log/celery /var/run/celery
 ## Install python packages and wsgi
 ```bash
 pip install pathlib
-pip install https://github.com/sshkm/django-menu/archive/master.zip
 pip install https://github.com/sshkm/django-sshkm/archive/master.zip
 ```
 
