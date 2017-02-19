@@ -14,7 +14,6 @@ chown celery.celery /var/log/celery /var/run/celery
 
 ## Install python packages and wsgi
 ```bash
-pip3.4 install https://github.com/sshkm/django-menu/archive/master.zip
 pip3.4 install https://github.com/sshkm/django-sshkm/archive/master.zip
 pip3.4 install mod_wsgi
 mod_wsgi-express install-module
