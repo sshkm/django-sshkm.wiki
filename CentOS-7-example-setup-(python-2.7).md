@@ -41,6 +41,9 @@ WSGIProcessGroup sshkm
 ```
 ALLOWED_HOSTS = ['*']
 
+CELERY_BROKER_URL = 'amqp://'
+CELERY_RESULT_BACKEND = 'rpc'
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
