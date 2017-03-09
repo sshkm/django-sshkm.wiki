@@ -5,7 +5,7 @@ What is SSHKM...
 | You can store them centrally and group them together.
 | Then you can deploy them to your Hosts and have exactly the Keys in your authorized_keys files that you defined.
 | Everytime you deploy them to a host keys which are not configured in SSHKM will be overwritten.
-| So you can be shure that no one unwanted can connect to your hosts.
+| So you can be sure that no one unwanted can connect to your hosts.
 | (This only applies for operating system users you create in SSHKM which will be described later.)
 
 ... and how does it work
