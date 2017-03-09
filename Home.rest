@@ -27,11 +27,11 @@ How to start
 Upload your Master-Keys
 -----------------------
 
-To be able to deploy public keys to your environment SSHKM uses SSH-keys itself.
-First login to SSHKM as user with admin priviledges. The default user is admin with password admin (you can and should change this password in the settings page).
-Navigate to the settings page. This is the little gear-wheel icon in the top right corner.
-Here you can upload the public and private SSH-key wich SSHKM will use to deploy all your further configurations.
-To distribute yourMaster public key to your Hosts in the first place it is recommended to use Ansible, Puppet, Chef, ...
+To be able to deploy public keys to your environment SSHKM uses SSH-keys itself.  
+First login to SSHKM as user with admin priviledges. The default user is admin with password admin (you can and should change this password in the settings page).  
+Navigate to the settings page. This is the little gear-wheel icon in the top right corner.  
+Here you can upload the public and private SSH-key wich SSHKM will use to deploy all your further configurations.  
+To distribute your Master public key to your Hosts in the first place it is recommended to use Ansible, Puppet, Chef, ...
 
 Create Hosts
 ------------
