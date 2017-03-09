@@ -1,25 +1,25 @@
 What is SSHKM...
 ================
 
-With SSHKM you can manage your SSH-public-keys.
-You can store them centrally and group them together.
-Then you can deploy them to your Hosts and have exactly the Keys in your authorized_keys files that you defined.
-Everytime you deploy them to a host keys which are not configured in SSHKM will be overwritten.
-So you can be shure that no one unwanted can connect to your hosts.
-(This only applies for operating system users you create in SSHKM which will be described later.)
+| With SSHKM you can manage your SSH-public-keys.
+| You can store them centrally and group them together.
+| Then you can deploy them to your Hosts and have exactly the Keys in your authorized_keys files that you defined.
+| Everytime you deploy them to a host keys which are not configured in SSHKM will be overwritten.
+| So you can be shure that no one unwanted can connect to your hosts.
+| (This only applies for operating system users you create in SSHKM which will be described later.)
 
 ... and how does it work
 ========================
 
-Your Groups can be departments, external companies, workgroups, groups of servers or what ever makes sense for you.
-Groups should help you in situations when one employee leaves the company and another takes his position for example.
-In such a case you only have to delete the key from the old employee and create one for the new. Now you add the new employee to the group(s) he applies.
+| Your Groups can be departments, external companies, workgroups, groups of servers or what ever makes sense for you.
+| Groups should help you in situations when one employee leaves the company and another takes his position for example.
+| In such a case you only have to delete the key from the old employee and create one for the new. Now you add the new employee to the group(s) he applies.
 
-When you have your Groups of Keys you can create your Hosts. Typically this are your web-servers, database-server, application-servers ...
-Once you are finished with that you create the OS-Users to wich you want to deploy your keys on your target hosts. At least root would make sense. But every user someone want to connect with hist ssh-key should be created here (john, oracle, webappuser, ...).
-Finally you want to put everthing together whith Permissions. Here you define which Group (of Keys) should be able to connect to which Host as which OS-User.
+| When you have your Groups of Keys you can create your Hosts. Typically this are your web-servers, database-server, application-servers ...
+| Once you are finished with that you create the OS-Users to wich you want to deploy your keys on your target hosts. | At least root would make sense. But every user someone want to connect with hist ssh-key should be created here (john, oracle, webappuser, ...).
+| Finally you want to put everthing together whith Permissions. Here you define which Group (of Keys) should be able to connect to which Host as which OS-User.
 
-There is no fixed order in which you configure your Keys, Hosts, Groups, ...
+| There is no fixed order in which you configure your Keys, Hosts, Groups, ...
 
 How to start
 ============
