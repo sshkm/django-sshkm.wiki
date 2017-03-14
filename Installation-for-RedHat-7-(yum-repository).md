@@ -1,3 +1,4 @@
+This also works with CentOS, Oracle Linux, Scientific Linux, ...
 # Install EPEL repository
 ``yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm``
 
