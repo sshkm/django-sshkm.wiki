@@ -19,4 +19,5 @@ Open your browser and open the URL http://localhost/sshkm (replace localhost wit
 Login as user admin with password admin
 
 # Start using it
-Go to settings to change your password and upload the public/private key to use to deploy your future configurations.
+Go to settings to change your password and upload the public/private key to use to deploy your future configurations.  
+Read further documentation, start using SSHKM and deploy your SSH keys.
