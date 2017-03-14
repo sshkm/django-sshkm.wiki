@@ -1,5 +1,5 @@
 # # Install EPEL repository
-``yum install epel-release``
+``yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm``
 
 # # Configure SSHKM copr repository
 ``wget https://copr.fedorainfracloud.org/coprs/ploeffler/sshkm/repo/epel-7/ploeffler-sshkm-epel-7.repo -O /etc/yum.repos.d/sshkm.repo``
