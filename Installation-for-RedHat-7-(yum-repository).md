@@ -3,10 +3,10 @@ This also works with CentOS, Oracle Linux, Scientific Linux, ...
 ``yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm``
 
 # Configure SSHKM copr repository
-``
+```
 yum install wget
 wget https://copr.fedorainfracloud.org/coprs/ploeffler/sshkm/repo/epel-7/ploeffler-sshkm-epel-7.repo -O /etc/yum.repos.d/sshkm.repo
-``
+```
 
 # Install SSHKM
 ``yum install sshkm``
@@ -21,13 +21,13 @@ You can also configure LDAP for authentication.
 Firewall and SELinux settings are currently work in progress.  
 You have two options:  
 ## Disable
-``
+```
 systemctl disable firewalld.service
 sed 's/^SELINUX=.*/SELINUX=disabled/g' /etc/selinux/config
 shutdown -r now
-``
+```
 ## Configure
-``
+```
 # allow to connect to HTTP
 firewall-cmd --zone=public --add-service=http
 firewall-cmd --permanent --zone=public --add-service=http
@@ -42,7 +42,7 @@ restorecon -v '/usr/lib/sshkm/lib/python2.7/site-packages/sshkm'
 
 # allow http to connect to ssh
 setsebool -P httpd_can_network_connect 1
-``
+```
 
 # Login to SSHKM
 Open your browser and open the URL http://localhost/sshkm (replace localhost with your server's name)  
