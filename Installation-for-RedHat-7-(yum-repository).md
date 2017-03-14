@@ -3,7 +3,10 @@ This also works with CentOS, Oracle Linux, Scientific Linux, ...
 ``yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm``
 
 # Configure SSHKM copr repository
-``wget https://copr.fedorainfracloud.org/coprs/ploeffler/sshkm/repo/epel-7/ploeffler-sshkm-epel-7.repo -O /etc/yum.repos.d/sshkm.repo``
+``
+yum install wget
+wget https://copr.fedorainfracloud.org/coprs/ploeffler/sshkm/repo/epel-7/ploeffler-sshkm-epel-7.repo -O /etc/yum.repos.d/sshkm.repo
+``
 
 # Install SSHKM
 ``yum install sshkm``
@@ -13,6 +16,33 @@ Open the configuration file /etc/sshkm/sshkm.conf and adapt the settings to your
 It is recommended to use a different database than the pre-configured SQLite file.  
 SQLite, MySQL/MariaDB and PostgreSQL drivers are built in. For more help go to https://docs.djangoproject.com/en/1.10/ref/settings/#std:setting-DATABASES  
 You can also configure LDAP for authentication.
+
+# Firewall and SELinux
+Firewall and SELinux settings are currently work in progress.  
+You have two options:  
+## Disable
+``
+systemctl disable firewalld.service
+sed 's/^SELINUX=.*/SELINUX=disabled/g' /etc/selinux/config
+shutdown -r now
+``
+## Configure
+``
+# allow to connect to HTTP
+firewall-cmd --zone=public --add-service=http
+firewall-cmd --permanent --zone=public --add-service=http
+
+# allow httpd to write to SQLite DB
+semanage fcontext -a -t httpd_sys_rw_content_t '/usr/lib/sshkm/lib/python2.7/site-packages/sshkm/db.sqlite3'
+restorecon -v '/usr/lib/sshkm/lib/python2.7/site-packages/sshkm/db.sqlite3'
+
+# allow httpd to write to project directory
+semanage fcontext -a -t httpd_sys_rw_content_t '/usr/lib/sshkm/lib/python2.7/site-packages/sshkm'
+restorecon -v '/usr/lib/sshkm/lib/python2.7/site-packages/sshkm'
+
+# allow http to connect to ssh
+setsebool -P httpd_can_network_connect 1
+``
 
 # Login to SSHKM
 Open your browser and open the URL http://localhost/sshkm (replace localhost with your server's name)  
