@@ -14,7 +14,7 @@ It is recommended to use a different database than the pre-configured SQLite fil
 SQLite, MySQL/MariaDB and PostgreSQL drivers are built in. For more help go to https://docs.djangoproject.com/en/1.10/ref/settings/#std:setting-DATABASES  
 You can also configure LDAP for authentication.
 
-# Use SSHKM
+# Login to SSHKM
 Open your browser and open the URL http://localhost/sshkm (replace localhost with your server's name)  
 Login as user admin with password admin
 
