@@ -32,6 +32,9 @@ shutdown -r now
 firewall-cmd --zone=public --add-service=http
 firewall-cmd --permanent --zone=public --add-service=http
 
+# install SELinux utils
+yum install policycoreutils-python
+
 # allow httpd to write to SQLite DB
 semanage fcontext -a -t httpd_sys_rw_content_t '/usr/lib/sshkm/lib/python2.7/site-packages/sshkm/db.sqlite3'
 restorecon -v '/usr/lib/sshkm/lib/python2.7/site-packages/sshkm/db.sqlite3'
