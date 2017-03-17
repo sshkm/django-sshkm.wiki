@@ -17,34 +17,11 @@ It is recommended to use a different database than the pre-configured SQLite fil
 SQLite, MySQL/MariaDB and PostgreSQL drivers are built in. For more help go to https://docs.djangoproject.com/en/1.10/ref/settings/#std:setting-DATABASES  
 You can also configure LDAP for authentication.
 
-# Firewall and SELinux
-Firewall and SELinux settings are currently work in progress.  
-You have two options:  
-## Disable
-```
-systemctl disable firewalld.service
-sed 's/^SELINUX=.*/SELINUX=disabled/g' /etc/selinux/config
-shutdown -r now
-```
-## Configure
+# Configure your Firewall
 ```
 # allow to connect to HTTP
 firewall-cmd --zone=public --add-service=http
 firewall-cmd --permanent --zone=public --add-service=http
-
-# install SELinux utils
-yum install policycoreutils-python
-
-# allow httpd to write to SQLite DB
-semanage fcontext -a -t httpd_sys_rw_content_t '/usr/lib/sshkm/lib/python2.7/site-packages/sshkm/db.sqlite3'
-restorecon -v '/usr/lib/sshkm/lib/python2.7/site-packages/sshkm/db.sqlite3'
-
-# allow httpd to write to project directory
-semanage fcontext -a -t httpd_sys_rw_content_t '/usr/lib/sshkm/lib/python2.7/site-packages/sshkm'
-restorecon -v '/usr/lib/sshkm/lib/python2.7/site-packages/sshkm'
-
-# allow http to connect to ssh
-setsebool -P httpd_can_network_connect 1
 ```
 
 # Login to SSHKM
