@@ -61,6 +61,13 @@ DATABASES = {
 }
 ```
 
+# Configure your Firewall
+```
+# allow to connect to HTTP
+firewall-cmd --zone=public --add-service=http
+firewall-cmd --permanent --zone=public --add-service=http
+```
+
 ## Configure Celery systemd-unit
 ```bash
 cat >/etc/systemd/system/sshkm-celery.service << EOL
