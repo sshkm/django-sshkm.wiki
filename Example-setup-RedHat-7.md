@@ -1,6 +1,6 @@
 ## Install components and requirements 
 `yum install -y mariadb-server rabbitmq-server httpd mod_wsgi`  
-`yum install -y gcc python python-devel python-pip mariadb-devel postgresql-devel openldap-devel httpd-devel`
+`yum install -y gcc python python-devel python-pip mariadb-devel postgresql-devel openldap-devel httpd-devel policycoreutils-python`
 
 ## Create user, group, directories, ... for Celery and httpd
 ```bash
