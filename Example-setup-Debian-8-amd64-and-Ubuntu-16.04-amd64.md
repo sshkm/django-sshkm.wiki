@@ -151,7 +151,7 @@ exit
 ```
 
 ## Start working
-Connect to http://youhost and login as user admin (default password: admin).  
+Connect to http://youhost/sshkm and login as user admin (default password: admin).  
 In the settings menu you can change the password and upload the master private and public key which is used later to connect to your servers to deploy all other public keys.  
 Now you can define hosts, groups, keys, os-users and the permissions which are combining everything.  
 In the hosts-menu you can deploy your configurations to the host/s.
