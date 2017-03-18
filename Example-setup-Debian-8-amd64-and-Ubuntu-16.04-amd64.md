@@ -2,7 +2,7 @@
 `apt-get install python-virtualenv rabbitmq-server mariadb-server apache2 libapache2-mod-wsgi`  
 `apt-get install gcc python-dev libmysqlclient-dev libldap2-dev libsasl2-dev libssl-dev`
 
-## Create user, group, directories, ... for Celery
+## Create user, group, directories, ... for Celery and httpd
 ```bash
 groupadd sshkm
 useradd -g sshkm -M -s /sbin/nologin sshkm
