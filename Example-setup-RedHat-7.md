@@ -68,6 +68,18 @@ firewall-cmd --zone=public --add-service=http
 firewall-cmd --permanent --zone=public --add-service=http
 ```
 
+# Configure SELinux
+```
+# you don't need this two commands if you don't use SQLite
+semanage fcontext -a -t httpd_sys_rw_content_t "$PYTHONDIR/site-packages/%{name}/db.sqlite3"
+restorecon -v "$PYTHONDIR/site-packages/%{name}/db.sqlite3"
+
+semanage fcontext -a -t httpd_sys_rw_content_t "$PYTHONDIR/site-packages/%{name}"
+restorecon -v "$PYTHONDIR/site-packages/%{name}"
+
+setsebool -P httpd_can_network_connect 1
+```
+
 ## Configure Celery systemd-unit
 ```bash
 cat >/etc/systemd/system/sshkm-celery.service << EOL
