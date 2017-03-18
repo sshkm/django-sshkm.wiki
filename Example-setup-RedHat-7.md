@@ -71,11 +71,11 @@ firewall-cmd --permanent --zone=public --add-service=http
 # Configure SELinux
 ```
 # you don't need this two commands if you don't use SQLite
-semanage fcontext -a -t httpd_sys_rw_content_t "$PYTHONDIR/site-packages/%{name}/db.sqlite3"
-restorecon -v "$PYTHONDIR/site-packages/%{name}/db.sqlite3"
+semanage fcontext -a -t httpd_sys_rw_content_t "/usr/lib/sshkm/lib/python2.7/site-packages/sshkm/db.sqlite3"
+restorecon -v "/usr/lib/sshkm/lib/python2.7/site-packages/sshkm/db.sqlite3"
 
-semanage fcontext -a -t httpd_sys_rw_content_t "$PYTHONDIR/site-packages/%{name}"
-restorecon -v "$PYTHONDIR/site-packages/%{name}"
+semanage fcontext -a -t httpd_sys_rw_content_t "/usr/lib/sshkm/lib/python2.7/site-packages/sshkm"
+restorecon -v "/usr/lib/sshkm/lib/python2.7/site-packages/sshkm"
 
 setsebool -P httpd_can_network_connect 1
 ```
