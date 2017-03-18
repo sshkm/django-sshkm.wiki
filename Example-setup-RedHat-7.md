@@ -2,34 +2,38 @@
 `yum install -y mariadb-server rabbitmq-server httpd mod_wsgi`  
 `yum install -y gcc python python-devel python-pip mariadb-devel postgresql-devel openldap-devel httpd-devel`
 
-## Create user, group, directories, ... for Celery
+## Create user, group, directories, ... for Celery and httpd
 ```bash
-groupadd celery
-useradd -g celery -M -s /sbin/nologin celery
-mkdir /var/run/celery
-mkdir /var/log/celery
-chown celery.celery /var/log/celery /var/run/celery
+groupadd sshkm
+useradd -g sshkm -M -s /sbin/nologin sshkm
+mkdir -p /var/run/sshkm/celery
+mkdir -p /var/log/sshkm/celery
+chown -R sshkm.sshkm /var/log/sshkm /var/run/sshkm
 ```
 
-## Install python packages and wsgi
+## Install SSHKM in virtualenv
 ```bash
+virtualenv /usr/lib/sshkm
+source /usr/lib/sshkm/bin/activate
+pip install pip --upgrade
 pip install django-sshkm
+deactivate
 ```
 
 ## Configure httpd
-Add the following lines to the end of /etc/httpd/conf/httpd.conf:  
+Create config file /etc/httpd/conf.d/sshkm.conf with the following content:
 ```
-Alias /static/ /usr/lib/python2.7/site-packages/sshkm/static/
+Alias /sshkm/static/ /usr/lib/sshkm/lib/python2.7/site-packages/sshkm/static/
 
-<Directory /usr/lib/python2.7/site-packages/sshkm/static/>
+<Directory /usr/lib/sshkm/lib/python2.7/site-packages/sshkm/static/>
   Require all granted
 </Directory>
 
-WSGIScriptAlias / /usr/lib/python2.7/site-packages/sshkm/wsgi.py
-WSGIDaemonProcess sshkm user=apache group=apache
+WSGIScriptAlias /sshkm /usr/lib/sshkm/lib/python2.7/site-packages/sshkm/wsgi.py/
+WSGIDaemonProcess sshkm user=sshkm group=sshkm python-path=/usr/lib/sshkm/lib/python2.7/site-packages home=/usr/lib/sshkm processes=4
 WSGIProcessGroup sshkm
 
-<Directory /usr/lib/python2.7/site-packages>
+<Directory /usr/lib/sshkm/lib/python2.7/site-packages>
   <Files wsgi.py>
     Require all granted
   </Files>
@@ -40,6 +44,9 @@ WSGIProcessGroup sshkm
 /etc/sshkm/sshkm.conf
 ```
 ALLOWED_HOSTS = ['*']
+
+STATIC_URL = '/sshkm/static/'
+LOGIN_URL = '/sshkm/login/'
 
 CELERY_BROKER_URL = 'amqp://'
 CELERY_RESULT_BACKEND = 'rpc'
@@ -56,25 +63,25 @@ DATABASES = {
 
 ## Configure Celery systemd-unit
 ```bash
-cat >/etc/systemd/system/celery.service << EOL
+cat >/etc/systemd/system/sshkm-celery.service << EOL
 [Unit]
-Description=Celery Service
+Description=SSHKM Celery Service
 After=network.target
 
 [Service]
 Type=forking
-User=celery
-Group=celery
-EnvironmentFile=-/etc/sysconfig/celery
-WorkingDirectory=/usr/lib/python2.7/site-packages
-ExecStart=/bin/sh -c '\${CELERY_BIN} multi start \${CELERYD_NODES} \\
-  -A \${CELERY_APP} --pidfile=\${CELERYD_PID_FILE} \\
-  --logfile=\${CELERYD_LOG_FILE} --loglevel=\${CELERYD_LOG_LEVEL} \${CELERYD_OPTS}'
-ExecStop=/bin/sh -c '\${CELERY_BIN} multi stopwait \${CELERYD_NODES} \\
-  --pidfile=\${CELERYD_PID_FILE}'
-ExecReload=/bin/sh -c '\${CELERY_BIN} multi restart \${CELERYD_NODES} \\
-  -A \${CELERY_APP} --pidfile=\${CELERYD_PID_FILE} \\
-  --logfile=\${CELERYD_LOG_FILE} --loglevel=\${CELERYD_LOG_LEVEL} \${CELERYD_OPTS}'
+User=sshkm
+Group=sshkm
+EnvironmentFile=-/etc/sysconfig/sshkm-celery
+WorkingDirectory=/usr/lib/sshkm/lib/python2.7/site-packages
+ExecStart=/bin/sh -c '${CELERY_BIN} multi start ${CELERYD_NODES} \
+  -A ${CELERY_APP} --pidfile=${CELERYD_PID_FILE} \
+  --logfile=${CELERYD_LOG_FILE} --loglevel=${CELERYD_LOG_LEVEL} ${CELERYD_OPTS}'
+ExecStop=/bin/sh -c '${CELERY_BIN} multi stopwait ${CELERYD_NODES} \
+  --pidfile=${CELERYD_PID_FILE}'
+ExecReload=/bin/sh -c '${CELERY_BIN} multi restart ${CELERYD_NODES} \
+  -A ${CELERY_APP} --pidfile=${CELERYD_PID_FILE} \
+  --logfile=${CELERYD_LOG_FILE} --loglevel=${CELERYD_LOG_LEVEL} ${CELERYD_OPTS}'
 
 [Install]
 WantedBy=multi-user.target
@@ -82,7 +89,7 @@ EOL
 ```
 
 ```bash
-cat >/etc/sysconfig/celery << EOL
+cat >/etc/sysconfig/sshkm-celery << EOL
 # Name of nodes to start
 # here we have a single node
 CELERYD_NODES="w1"
@@ -90,7 +97,7 @@ CELERYD_NODES="w1"
 #CELERYD_NODES="w1 w2 w3"
 
 # Absolute or relative path to the 'celery' command:
-CELERY_BIN="/usr/bin/celery"
+CELERY_BIN="/usr/lib/sshkm/bin/celery"
 #CELERY_BIN="/virtualenvs/def/bin/celery"
 
 # App instance to use
@@ -108,8 +115,8 @@ CELERYD_OPTS="--time-limit=300 --concurrency=8"
 # - %n will be replaced with the first part of the nodename.
 # - %I will be replaced with the current child process index
 #   and is important when using the prefork pool to avoid race conditions.
-CELERYD_PID_FILE="/var/run/celery/%n.pid"
-CELERYD_LOG_FILE="/var/log/celery/%n%I.log"
+CELERYD_PID_FILE="/var/run/sshkm/celery/%n.pid"
+CELERYD_LOG_FILE="/var/log/sshkm/celery/%n%I.log"
 CELERYD_LOG_LEVEL="INFO"
 EOL
 ```
@@ -128,7 +135,7 @@ systemctl enable mariadb.service
 systemctl start mariadb.service
 
 systemctl enable httpd.service
-systemctl start httpd.service
+systemctl restart httpd.service
 ```
 
 ## Create Database
@@ -141,7 +148,7 @@ exit
 ```
 
 ## Start working
-Connect to http://youhost and login as user admin (default password: admin).  
+Connect to http://youhost/sshkm and login as user admin (default password: admin).  
 In the settings menu you can change the password and upload the master private and public key which is used later to connect to your servers to deploy all other public keys.  
 Now you can define hosts, groups, keys, os-users and the permissions which are combining everything.  
 In the hosts-menu you can deploy your configurations to the host/s.
